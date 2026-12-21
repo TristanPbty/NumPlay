@@ -46,7 +46,7 @@ static float cam_fr[3][2];       /* from the eye to its cell's sides: [axis][0 l
 
 static const float TAN_V = 0.70020754f;   /* 70 degree vertical field of view */
 #define TAN_H (TAN_V * (float)RW / (float)RH)
-#define MAX_T 19.0f
+#define MAX_T 12.0f
 
 static inline int r5(uint16_t c) { return (c >> 11) << 3 | (c >> 13); }
 static inline int g6(uint16_t c) { return ((c >> 5) & 63) << 2 | ((c >> 9) & 3); }
@@ -2151,7 +2151,7 @@ static void dims_light(void) {
   fog_r = (int)(fr * k * 255), fog_g = (int)(fg * k * 255), fog_b = (int)(fb * k * 255);
   sky_r = fog_r, sky_g = fog_g, sky_b = fog_b;
   sun_a = 0, star_k = 0, ss_a = 0;
-  if (dim == DIM_NETHER) fog0 = 1.6f, fog1 = ray_far = 16;
+  if (dim == DIM_NETHER) fog0 = 1.6f, fog1 = ray_far = 12;
 }
 #endif
 
@@ -2363,7 +2363,7 @@ void render_frame(const Camera *c, uint32_t tod) {
   fog_g = (int)(fg * 255);
   fog_b = (int)(fb * 255);
   fog1 = ray_far = MAX_T;
-  fog0 = MAX_T * 0.75f;
+  fog0 = MAX_T * 0.70f;
   cam_x = (int)floorf(ox), cam_y = (int)floorf(oy), cam_z = (int)floorf(oz);
   cam_i = (unsigned)cam_x < VCX && (unsigned)cam_y < VCY && (unsigned)cam_z < VCZ ? VC_I(cam_x, cam_y, cam_z) : -1;
   cam_b = cam_i < 0 ? B_AIR : VB(cam_i);

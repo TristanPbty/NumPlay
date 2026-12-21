@@ -185,7 +185,7 @@ static void fire_update(int x, int y, int z, int age);
 static void fluids_tick(void) {
   uint16_t now = (uint16_t)ticks_run;
   int done = 0;
-  for (int i = 0; i < npend && done < 24;) {
+  for (int i = 0; i < npend && done < 8;) {
     if ((int16_t)(now - pend[i].due) < 0) {
       i++;
       continue;
@@ -631,7 +631,7 @@ void world_tick(void) {
   freeze_tick();
   fluids_tick();
   /* about 3 a section: the cache is VCX x VCY x VCZ blocks */
-  int n = VCX * VCY * VCZ * 3 / 4096;
+  int n = VCX * VCY * VCZ / 4096;
   for (int k = 0; k < n; k++) {
     int x = vc_x0 + rnd(VCX), y = vc_y0 + rnd(VCY), z = vc_z0 + rnd(VCZ);
     random_tick(x, y, z);

@@ -74,7 +74,9 @@ static void light_box(int x0, int y0, int z0, int x1, int y1, int z1) {
           break;
         }
     }
-  for (int round = 0; round < 2; round++)
+  /* full-cache relights (recenter) are expensive: one round is enough there */
+  int rounds = ((x1 - x0) * (y1 - y0) * (z1 - z0) > VCX * VCY * VCZ / 2) ? 1 : 2;
+  for (int round = 0; round < rounds; round++)
     for (int dir = 0; dir < 2; dir++) {
       int ys = dir ? y0 : y1 - 1, ye = dir ? y1 : y0 - 1, yi = dir ? 1 : -1;
       int zs = dir ? z1 - 1 : z0, ze = dir ? z0 - 1 : z1, zi = dir ? -1 : 1;

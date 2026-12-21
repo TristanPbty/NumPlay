@@ -236,6 +236,8 @@ bool game_frame(void) {
   static uint32_t game_pressed;
   uint32_t game_keys = in_game ? k : 0;
   game_pressed = in_game ? game_pressed | pressed : 0;
+  /* cap catch-up to avoid a spiral of lag when a frame is slow */
+  if (acc > 100) acc = 100;
   while (acc >= 50) {
     px = pl.x, py = pl.y, pz = pl.z;
     player_tick(game_keys | game_pressed, game_pressed);
