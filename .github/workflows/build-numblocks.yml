@@ -1,0 +1,18 @@
+name: Build NumBlocks
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Build NumBlocks
+        run: |
+          cd games/numblocks
+          make -j4 build NWLINK=nwlink
+          ls -lh output/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NumBlocks
+          path: games/numblocks/output/numblocks.nwa
